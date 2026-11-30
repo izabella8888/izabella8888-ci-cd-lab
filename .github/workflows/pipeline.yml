@@ -40,8 +40,8 @@ jobs:
           curl -fsS http://localhost:8080 -o page.html
 
           echo "Searching for student name..."
-          grep -q "Ушанова Елизавета Кирилловна" page.html
-          result=$?
+          result=0
+          grep -q "Ушанова Елизавета Кирилловна" page.html || result=$?
 
           echo "grep exit code: $result"
 
@@ -88,6 +88,4 @@ jobs:
         with:
           context: .
           push: true
-          tags: |
-            ghcr.io/izabella8888/izabella8888-ci-cd-lab:latest
-            ghcr.io/izabella8888/izabella8888-ci-cd-lab:${{ github.sha }}
+          tags: ghcr.io/izabella8888/izabella8888-ci-cd-lab:latest
