@@ -37,6 +37,7 @@ jobs:
         if: always()
         run: |
           echo "Checking website inside container..."
+          # -f - проверка HTTP-ошибок, -s - тихий режим, -S - вывод ошибок
           curl -fsS http://localhost:8080 -o page.html
 
           echo "Searching for student name..."
